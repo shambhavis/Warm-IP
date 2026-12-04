@@ -74,7 +74,7 @@ PROBLEM_CONFIGS = [
 
 # Which configs to run: "all", or a list of 1-based indices into
 # PROBLEM_CONFIGS (e.g. [1, 7, 18]).
-PROBLEMS = "all"
+PROBLEMS = [1] #"all"
 
 
 
@@ -112,19 +112,19 @@ ACTIVE_FRAC = 0.0
 # ---------------------------------------------------------------------------
 SOLVERS = [
     "Warm-IP",     # path-following ADMM warm start + interior point (paper)
-    "IP",          # the same interior-point method, cold-started
-    "PIQP",
-    "MOSEK",
-    "Clarabel",
-    "OSQP",
-    "Gurobi",
+    # "IP",          # the same interior-point method, cold-started
+    # "PIQP",
+    # "MOSEK",
+    # "Clarabel",
+    # "OSQP",
+    # "Gurobi",
 ]
 
 # Per-instance convergence and time-comparison plots (off by default).
-MAKE_PLOTS = False
+MAKE_PLOTS = True
 
 # Save generated figures (.png / .pdf) to results/.
-SAVE_FIGS = False
+SAVE_FIGS = True
 
 # A solver counts as FAILED on a problem when it returns no result, exposes
 # no multipliers, or max(primal_res, dual_res, dual_gap) exceeds this.
@@ -471,7 +471,7 @@ def _warmip_worker(out_queue, cfg, config, eq_mode_):
     try:
         n, m_eq, m_ineq = cfg
         Q, q, c, G, h, A_eq, b_eq = generate_qp(n, m_eq, m_ineq, SEED,
-                                                KAPPA, ACTIVE_FRAC)
+                                                        KAPPA, ACTIVE_FRAC)
         t0 = time.time()
         x, info, admm_time, info_admm = solve_qp(
             Q, q, G, h, A_eq, b_eq, **config, eq_mode=eq_mode_)
